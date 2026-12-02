@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Healthcare Assistant</title>
+  <link rel="stylesheet" href="{% static 'chatbot/style.css' %}">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-icon">✚</span> HealthAI</div>
+    <span class="online"><i></i> AI Assistant Online</span>
+  </header>
+  <main class="main">
+    <section class="intro">
+      <div class="hero-icon">✚</div>
+      <p class="eyebrow">YOUR PERSONAL HEALTH INFORMATION COMPANION</p>
+      <h1>How can I help you<br><span>feel better today?</span></h1>
+      <p class="sub">Ask general health and wellness questions. Get clear, easy-to-understand information.</p>
+    </section>
+    <section class="suggestions">
+      <button type="button" class="suggestion" data-question="How can I maintain a healthy lifestyle?">Healthy lifestyle</button>
+      <button type="button" class="suggestion" data-question="What are some tips for better sleep?">Better sleep</button>
+      <button type="button" class="suggestion" data-question="Why is drinking enough water important?">Hydration tips</button>
+    </section>
+    <section class="chat" id="chatBox" aria-live="polite">
+      {% for item in messages %}
+        <div class="message user"><div class="bubble">{{ item.user_message }}</div></div>
+        <div class="message bot"><div class="avatar">✚</div><div class="bubble">{{ item.bot_response|linebreaksbr }}</div></div>
+      {% endfor %}
+    </section>
+    <div class="typing" id="typing" hidden>HealthAI is preparing an answer...</div>
+    <form id="chatForm" class="composer">
+      {% csrf_token %}
+      <input id="userInput" type="text" maxlength="2000" placeholder="Type your health question here..." autocomplete="off" required>
+      <button id="sendButton" type="submit">Send ➤</button>
+    </form>
+    <p class="disclaimer">HealthAI provides general information only. It does not diagnose conditions or prescribe treatment. For medical advice, consult a qualified healthcare professional. For emergencies, seek immediate medical help.</p>
+  </main>
+</div>
+<script src="{% static 'chatbot/script.js' %}"></script>
+</body>
+</html>

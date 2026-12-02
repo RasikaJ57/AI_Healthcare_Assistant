@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+:root{--green:#148b78;--dark:#183b3a;--mint:#eaf7f3;--text:#243b3a}
+body{margin:0;min-height:100vh;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--text);background:linear-gradient(135deg,#f2fbf8,#f8fbff)}
+.app{max-width:1000px;min-height:100vh;margin:auto;padding:24px}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:16px 22px;background:white;border:1px solid #e5efec;border-radius:18px;box-shadow:0 8px 28px #173d3710}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:var(--dark)}
+.brand-icon,.hero-icon,.avatar{display:grid;place-items:center;color:white;background:var(--green)}
+.brand-icon{width:36px;height:36px;border-radius:12px}
+.online{color:#4b7770;font-size:13px}.online i{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#22b982}
+.main{max-width:760px;margin:48px auto 0}.intro{text-align:center}
+.hero-icon{width:58px;height:58px;margin:0 auto 18px;border-radius:20px;font-size:28px;box-shadow:0 8px 20px #148b7830}
+.eyebrow{color:var(--green);font-size:11px;font-weight:800;letter-spacing:2px}
+h1{margin:12px 0;color:var(--dark);font-size:clamp(34px,6vw,52px);line-height:1.08}h1 span{color:var(--green)}
+.sub{max-width:560px;margin:0 auto;color:#6b817e;line-height:1.7}
+.suggestions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:28px 0}
+.suggestion{padding:10px 16px;color:#287568;background:white;border:1px solid #d5eae4;border-radius:999px;cursor:pointer}
+.suggestion:hover{background:var(--mint)}
+.chat{display:flex;flex-direction:column;gap:15px;max-height:360px;overflow-y:auto;padding:10px 4px}
+.message{display:flex;gap:10px;align-items:flex-start}.message.user{justify-content:flex-end}
+.bubble{max-width:82%;padding:14px 17px;border-radius:17px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.user .bubble{color:white;background:var(--green);border-bottom-right-radius:5px}
+.bot .bubble{background:white;border:1px solid #e2eeea;border-bottom-left-radius:5px}
+.avatar{flex:0 0 30px;height:30px;border-radius:10px}
+.composer{display:flex;gap:10px;margin-top:18px;padding:9px;background:white;border:1px solid #dcebe6;border-radius:17px;box-shadow:0 8px 25px #173d370c}
+.composer input{flex:1;min-width:0;padding:12px;border:0;outline:0;font-size:15px}
+.composer button{padding:12px 20px;color:white;background:var(--green);border:0;border-radius:12px;font-weight:700;cursor:pointer}
+.composer button:disabled{opacity:.6;cursor:wait}
+.typing{margin:10px 4px;color:#64817b;font-size:13px}
+.disclaimer{margin:20px auto;max-width:690px;color:#879794;text-align:center;font-size:11px;line-height:1.6}
+@media(max-width:600px){.app{padding:12px}.main{margin-top:34px}.topbar{padding:12px}.online{font-size:11px}.composer button{padding:11px 13px}}
